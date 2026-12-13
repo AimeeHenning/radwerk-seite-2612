@@ -1,0 +1,71 @@
+/* Radwerk Mitte – Stylesheet. Farben bewusst mit AA-Kontrast gewählt. */
+:root {
+  --gruen: #1f4d3a;
+  --gruen-hell: #e3eee7;
+  --creme: #faf6ef;
+  --orange: #b5441a;
+  --text: #222a26;
+  --text-leise: #4a554f;
+  --rand: #d9d2c3;
+  --radius: 14px;
+  --max: 68rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text); background: var(--creme);
+}
+img, svg { max-width: 100%; height: auto; }
+a { color: var(--gruen); text-underline-offset: 3px; }
+a:hover { color: var(--orange); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--gruen); color: #fff; padding: .75rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+.wrap { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+/* Kopf */
+header.site { background: #fff; border-bottom: 1px solid var(--rand); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: .9rem; }
+.logo { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.25rem; color: var(--gruen); text-decoration: none; }
+.logo small { display: block; font-weight: 500; font-size: .8rem; color: var(--text-leise); }
+nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; }
+nav a { display: inline-block; padding: .5rem 0; font-weight: 600; text-decoration: none; }
+nav a[aria-current="page"] { border-bottom: 3px solid var(--orange); }
+
+/* Buttons */
+.btn { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--orange); background: var(--orange); color: #fff; }
+.btn:hover { background: #8f3412; border-color: #8f3412; color: #fff; }
+.btn.zweit { background: transparent; color: var(--gruen); border-color: var(--gruen); }
+.btn.zweit:hover { background: var(--gruen); color: #fff; }
+.btn-reihe { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+/* Hero */
+.hero { background: var(--gruen); color: #fff; padding-block: clamp(3rem, 8vw, 6rem); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; margin: 0 0 1rem; max-width: 20ch; }
+.hero p { max-width: 42rem; font-size: 1.2rem; margin: 0; }
+.hero .btn.zweit { color: #fff; border-color: #fff; }
+.hero .btn.zweit:hover { background: #fff; color: var(--gruen); }
+
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+section.hell { background: #fff; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); line-height: 1.2; color: var(--gruen); margin: 0 0 1rem; }
+h3 { margin: 0 0 .4rem; font-size: 1.2rem; color: var(--gruen); }
+.lead { max-width: 44rem; color: var(--text-leise); }
+
+.karten { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 1.75rem; padding: 0; list-style: none; }
+.karte { background: #fff; border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.5rem; }
+section.hell .karte { background: var(--creme); }
+.karte p { margin: 0; }
+.zwei-spalten { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); align-items: start; }
+.hinweis { background: var(--gruen-hell); border-left: 5px solid var(--gruen); padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.platzhalter { background: #fff3cd; padding: 0 .3em; border-radius: 4px; }
+
+/* Fuß */
+footer.site { background: var(--text); color: #fff; padding-block: 2rem; font-size: .95rem; }
+footer.site a { color: #fff; }
+footer.site ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: .5rem 0 0; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
